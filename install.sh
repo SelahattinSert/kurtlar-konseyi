@@ -4,30 +4,32 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_DIR="${HOME}/.claude"
 CODEX_DIR="${HOME}/.codex"
-GEMINI_DIR="${HOME}/.gemini"
+ANTIGRAVITY_DIR="${HOME}/.gemini"
 DRY_RUN=false
 COPY_CONFIGS=false
 INSTALL_CLAUDE=true
 INSTALL_CODEX=false
-INSTALL_GEMINI=false
+INSTALL_ANTIGRAVITY=false
 
 usage() {
   cat <<'EOF'
-Kullanım: ./install.sh [--claude-dir YOL] [--codex-dir YOL] [--gemini-dir YOL] [--codex] [--codex-only] [--gemini] [--gemini-only] [--copy-configs] [--dry-run] [--help]
+Kullanım: ./install.sh [--claude-dir YOL] [--codex-dir YOL] [--antigravity-dir YOL] [--codex] [--codex-only] [--antigravity] [--antigravity-only] [--copy-configs] [--dry-run] [--help]
 
-Kurtlar Konseyini (Council of High Intelligence) Claude Code, Codex ve/veya Gemini CLI yetenek (skill) dizinlerine kurar.
+Kurtlar Konseyini (Council of High Intelligence) Claude Code, Codex ve/veya Antigravity CLI yetenek (skill) dizinlerine kurar.
 
 Seçenekler:
-  --claude-dir YOL   Hedef Claude yapılandırma dizini (varsayılan: ~/.claude)
-  --codex-dir YOL    Hedef Codex yapılandırma dizini (varsayılan: ~/.codex)
-  --gemini-dir YOL   Hedef Gemini yapılandırma dizini (varsayılan: ~/.gemini)
-  --codex            Codex uyumlu konsey yeteneğini de kur
-  --codex-only       Sadece Codex yeteneğini kur
-  --gemini           Gemini uyumlu konsey yeteneğini de kur
-  --gemini-only      Sadece Gemini yeteneğini kur
-  --copy-configs     Ayrıca repo configs/ klasörünü yetenek yapılandırma klasörlerine kur
-  --dry-run          Dosyaları yazmadan yapılacak işlemleri yazdır
-  --help             Bu yardım mesajını göster
+  --claude-dir YOL        Hedef Claude yapılandırma dizini (varsayılan: ~/.claude)
+  --codex-dir YOL         Hedef Codex yapılandırma dizini (varsayılan: ~/.codex)
+  --antigravity-dir YOL   Hedef Antigravity yapılandırma dizini (varsayılan: ~/.gemini)
+  --codex                 Codex uyumlu konsey yeteneğini de kur
+  --codex-only            Sadece Codex yeteneğini kur
+  --antigravity           Antigravity uyumlu konsey yeteneğini de kur
+  --antigravity-only      Sadece Antigravity yeteneğini kur
+  --gemini                (Eski) Antigravity uyumlu konsey yeteneğini de kur
+  --gemini-only           (Eski) Sadece Antigravity yeteneğini kur
+  --copy-configs          Ayrıca repo configs/ klasörünü yetenek yapılandırma klasörlerine kur
+  --dry-run               Dosyaları yazmadan yapılacak işlemleri yazdır
+  --help                  Bu yardım mesajını göster
 EOF
 }
 
@@ -51,13 +53,13 @@ while [[ $# -gt 0 ]]; do
       CODEX_DIR="$2"
       shift 2
       ;;
-    --gemini-dir)
+    --antigravity-dir|--gemini-dir)
       if [[ $# -lt 2 ]]; then
-        echo "Error: --gemini-dir requires a path argument" >&2
+        echo "Error: $1 requires a path argument" >&2
         usage
         exit 1
       fi
-      GEMINI_DIR="$2"
+      ANTIGRAVITY_DIR="$2"
       shift 2
       ;;
     --codex)
@@ -69,13 +71,13 @@ while [[ $# -gt 0 ]]; do
       INSTALL_CODEX=true
       shift
       ;;
-    --gemini)
-      INSTALL_GEMINI=true
+    --antigravity|--gemini)
+      INSTALL_ANTIGRAVITY=true
       shift
       ;;
-    --gemini-only)
+    --antigravity-only|--gemini-only)
       INSTALL_CLAUDE=false
-      INSTALL_GEMINI=true
+      INSTALL_ANTIGRAVITY=true
       shift
       ;;
     --copy-configs)
@@ -98,7 +100,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ "${INSTALL_CLAUDE}" == false ]] && [[ "${INSTALL_CODEX}" == false ]] && [[ "${INSTALL_GEMINI}" == false ]]; then
+if [[ "${INSTALL_CLAUDE}" == false ]] && [[ "${INSTALL_CODEX}" == false ]] && [[ "${INSTALL_ANTIGRAVITY}" == false ]]; then
   echo "Error: no install target selected" >&2
   usage
   exit 1
@@ -127,8 +129,8 @@ if [[ "${INSTALL_CODEX}" == true ]] && [[ ! -f "${SCRIPT_DIR}/SKILL.codex.md" ]]
   exit 1
 fi
 
-if [[ "${INSTALL_GEMINI}" == true ]] && [[ ! -f "${SCRIPT_DIR}/SKILL.gemini.md" ]]; then
-  echo "Error: SKILL.gemini.md not found at ${SCRIPT_DIR}/SKILL.gemini.md" >&2
+if [[ "${INSTALL_ANTIGRAVITY}" == true ]] && [[ ! -f "${SCRIPT_DIR}/SKILL.antigravity.md" ]]; then
+  echo "Error: SKILL.antigravity.md not found at ${SCRIPT_DIR}/SKILL.antigravity.md" >&2
   exit 1
 fi
 
@@ -245,62 +247,49 @@ if [[ "${INSTALL_CODEX}" == true ]]; then
   fi
 fi
 
-if [[ "${INSTALL_GEMINI}" == true ]]; then
+if [[ "${INSTALL_ANTIGRAVITY}" == true ]]; then
   echo
-  GEMINI_EXT_BASE_DIR="${GEMINI_DIR}/extensions/kurtlar-konseyi"
-  GEMINI_EXT_DEST_DIR="${GEMINI_EXT_BASE_DIR}/skills/konsey"
-  GEMINI_SKILL_DEST="${GEMINI_EXT_DEST_DIR}/SKILL.md"
-  GEMINI_AGENTS_DEST_DIR="${GEMINI_EXT_DEST_DIR}/agents"
-  GEMINI_SCRIPTS_DEST_DIR="${GEMINI_EXT_DEST_DIR}/scripts"
-  GEMINI_CONFIGS_DEST_DIR="${GEMINI_EXT_DEST_DIR}/configs"
+  ANTIGRAVITY_SKILL_DEST_DIR="${ANTIGRAVITY_DIR}/config/skills/konsey"
+  ANTIGRAVITY_SKILL_DEST="${ANTIGRAVITY_SKILL_DEST_DIR}/SKILL.md"
+  ANTIGRAVITY_AGENTS_DEST_DIR="${ANTIGRAVITY_SKILL_DEST_DIR}/agents"
+  ANTIGRAVITY_SCRIPTS_DEST_DIR="${ANTIGRAVITY_SKILL_DEST_DIR}/scripts"
+  ANTIGRAVITY_CONFIGS_DEST_DIR="${ANTIGRAVITY_SKILL_DEST_DIR}/configs"
 
-  echo "Gemini target directory: ${GEMINI_DIR}"
-  echo "Creating Gemini destination directories..."
-  run_cmd mkdir -p "${GEMINI_EXT_DEST_DIR}" "${GEMINI_AGENTS_DEST_DIR}" "${GEMINI_SCRIPTS_DEST_DIR}"
+  echo "Antigravity target directory: ${ANTIGRAVITY_DIR}"
+  echo "Creating Antigravity destination directories..."
+  run_cmd mkdir -p "${ANTIGRAVITY_SKILL_DEST_DIR}" "${ANTIGRAVITY_AGENTS_DEST_DIR}" "${ANTIGRAVITY_SCRIPTS_DEST_DIR}"
 
-  echo "Creating gemini-extension.json manifest..."
-  if [[ "$DRY_RUN" == false ]]; then
-    cat <<EOF > "${GEMINI_EXT_BASE_DIR}/gemini-extension.json"
-{
-  "name": "kurtlar-konseyi",
-  "version": "1.0.0"
-}
-EOF
-  else
-    echo "[dry-run] create ${GEMINI_EXT_BASE_DIR}/gemini-extension.json"
-  fi
+  echo "Installing Antigravity council skill..."
+  run_cmd install -m 0644 "${SCRIPT_DIR}/SKILL.antigravity.md" "${ANTIGRAVITY_SKILL_DEST}"
 
-  echo "Installing Gemini council skill..."
-  run_cmd install -m 0644 "${SCRIPT_DIR}/SKILL.gemini.md" "${GEMINI_SKILL_DEST}"
-
-  echo "Installing Gemini council agents..."
-  gemini_agents_installed=0
+  echo "Installing Antigravity council agents..."
+  antigravity_agents_installed=0
   for agent_file in "${agent_files[@]}"; do
-    run_cmd install -m 0644 "${agent_file}" "${GEMINI_AGENTS_DEST_DIR}/"
-    ((gemini_agents_installed+=1))
+    run_cmd install -m 0644 "${agent_file}" "${ANTIGRAVITY_AGENTS_DEST_DIR}/"
+    ((antigravity_agents_installed+=1))
   done
 
-  echo "Installing Gemini council scripts..."
-  gemini_scripts_installed=0
+  echo "Installing Antigravity council scripts..."
+  antigravity_scripts_installed=0
   shopt -s nullglob
-  gemini_script_files=("${SCRIPT_DIR}"/scripts/detect-*.sh)
+  antigravity_script_files=("${SCRIPT_DIR}"/scripts/detect-*.sh)
   shopt -u nullglob
-  for script_file in "${gemini_script_files[@]}"; do
-    run_cmd install -m 0755 "${script_file}" "${GEMINI_SCRIPTS_DEST_DIR}/"
-    ((gemini_scripts_installed+=1))
+  for script_file in "${antigravity_script_files[@]}"; do
+    run_cmd install -m 0755 "${script_file}" "${ANTIGRAVITY_SCRIPTS_DEST_DIR}/"
+    ((antigravity_scripts_installed+=1))
   done
 
-  gemini_configs_installed=0
+  antigravity_configs_installed=0
   if [[ "$COPY_CONFIGS" == true ]]; then
     if [[ -d "${CONFIGS_SRC_DIR}" ]]; then
-      run_cmd mkdir -p "${GEMINI_CONFIGS_DEST_DIR}"
+      run_cmd mkdir -p "${ANTIGRAVITY_CONFIGS_DEST_DIR}"
       shopt -s nullglob
-      gemini_config_files=("${CONFIGS_SRC_DIR}"/*)
+      antigravity_config_files=("${CONFIGS_SRC_DIR}"/*)
       shopt -u nullglob
-      for config_file in "${gemini_config_files[@]}"; do
+      for config_file in "${antigravity_config_files[@]}"; do
         if [[ -f "${config_file}" ]]; then
-          run_cmd install -m 0644 "${config_file}" "${GEMINI_CONFIGS_DEST_DIR}/"
-          ((gemini_configs_installed+=1))
+          run_cmd install -m 0644 "${config_file}" "${ANTIGRAVITY_CONFIGS_DEST_DIR}/"
+          ((antigravity_configs_installed+=1))
         fi
       done
     else
@@ -327,12 +316,12 @@ if [[ "${INSTALL_CODEX}" == true ]]; then
     echo "  ${codex_configs_installed} Codex ayar dosyası ${CODEX_CONFIGS_DEST_DIR} dizinine kuruldu."
   fi
 fi
-if [[ "${INSTALL_GEMINI}" == true ]]; then
-  echo "  Gemini yeteneği ${GEMINI_SKILL_DEST} yoluna kuruldu."
-  echo "  ${gemini_agents_installed} Gemini konsey ajanı ${GEMINI_AGENTS_DEST_DIR} dizinine kuruldu."
-  echo "  ${gemini_scripts_installed} Gemini betiği ${GEMINI_SCRIPTS_DEST_DIR} dizinine kuruldu."
+if [[ "${INSTALL_ANTIGRAVITY}" == true ]]; then
+  echo "  Antigravity yeteneği ${ANTIGRAVITY_SKILL_DEST} yoluna kuruldu."
+  echo "  ${antigravity_agents_installed} Antigravity konsey ajanı ${ANTIGRAVITY_AGENTS_DEST_DIR} dizinine kuruldu."
+  echo "  ${antigravity_scripts_installed} Antigravity betiği ${ANTIGRAVITY_SCRIPTS_DEST_DIR} dizinine kuruldu."
   if [[ "$COPY_CONFIGS" == true ]]; then
-    echo "  ${gemini_configs_installed} Gemini ayar dosyası ${GEMINI_CONFIGS_DEST_DIR} dizinine kuruldu."
+    echo "  ${antigravity_configs_installed} Antigravity ayar dosyası ${ANTIGRAVITY_CONFIGS_DEST_DIR} dizinine kuruldu."
   fi
 fi
 

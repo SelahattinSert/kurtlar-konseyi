@@ -1,8 +1,8 @@
 # Kurtlar Konseyi (Council of High Intelligence Mod)
 
-Gemini CLI (ve Claude/Codex) için, kararları Kurtlar Vadisi konsey üyelerinin ağzından, onların psikolojisi ve stratejik süzgeçlerinden geçirerek analiz etmenizi sağlayan çoklu-ajan tartışma sistemi.
+Antigravity CLI (ve Claude/Codex) için, kararları Kurtlar Vadisi konsey üyelerinin ağzından, onların psikolojisi ve stratejik süzgeçlerinden geçirerek analiz etmenizi sağlayan çoklu-ajan tartışma sistemi.
 
-Orijinal [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) projesinin Gemini CLI'ye uyarlanmış ve "Kurtlar Vadisi" temasıyla modlanmış halidir.
+Orijinal [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) projesinin Antigravity CLI'ye uyarlanmış ve "Kurtlar Vadisi" temasıyla modlanmış halidir.
 
 ## Üyeler (The 7 Council Members)
 
@@ -18,17 +18,17 @@ Orijinal [Council of High Intelligence](https://github.com/0xNyk/council-of-high
 
 ## Kurulum
 
-Sistemi Gemini CLI, Claude veya Codex'e kurmak için:
+Sistemi Antigravity CLI, Claude veya Codex'e kurmak için:
 
 ```bash
-# Sadece Gemini CLI için:
-./install.sh --gemini-only
+# Sadece Antigravity CLI için:
+./install.sh --antigravity-only
 
-# Gemini ve Claude için beraber:
-./install.sh --gemini
+# Antigravity ve Claude için beraber:
+./install.sh --antigravity
 ```
 
-Kurulum bittikten sonra Gemini CLI'yi (veya ilgili istemciyi) yeniden başlatın.
+Kurulum bittikten sonra Antigravity CLI'yi (veya ilgili istemciyi) yeniden başlatın.
 
 ## Kullanım
 
@@ -70,5 +70,5 @@ Tek bir yapay zekaya sorduğunuzda size "kendi doğrusunu" tek bir sesten verir.
 Kararlar asla duygusuz bir metin değildir. "Testere" kan dökerek çözmeyi, "Samuel" borsadan manipüle etmeyi, "Karahanlı" ise iki tarafı birbirine kırdırarak yönetmeyi savunacaktır!
 
 ## Altyapı
-- Gemini CLI `@generalist` mimarisiyle `invoke_agent` kullanılarak oluşturulmuştur.
+- Antigravity CLI'nin `define_subagent`, `invoke_subagent` ve `send_message` alt-ajan mimarisi kullanılarak oluşturulmuştur.
 - Orijinal repo mimarisi tamamen korunarak, karakterler ve tartışma mekanikleri "Türk yeraltı dünyası ve derin devlet" temasına evrilmiştir.
