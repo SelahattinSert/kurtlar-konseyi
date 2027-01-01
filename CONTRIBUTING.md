@@ -1,19 +1,19 @@
 # Contributing
 
-Thanks for contributing to Council of High Intelligence.
+Thanks for contributing to Kurtlar Konseyi.
 
 ## Development flow
 
-1. Sync main:
-   - `git checkout main`
-   - `git pull origin main`
+1. Sync master:
+   - `git checkout master`
+   - `git pull origin master`
 2. Create a feature branch:
    - `git checkout -b feat/your-change`
 3. Make changes and validate:
    - `shellcheck install.sh` (for installer changes)
    - `./install.sh --dry-run`
    - `./scripts/council-simulation-checklist.sh`
-4. Commit with a clear message and open a PR to `main`.
+4. Commit with a clear message and open a PR to `master`.
 
 ## Branch cleanup after merge
 
