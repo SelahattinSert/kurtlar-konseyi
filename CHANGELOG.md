@@ -6,6 +6,31 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.0] - 2027-01-01
+
+### Changed
+- One protocol for every host: the Claude Code, Codex and Antigravity variants are merged into `skills/konsey/SKILL.md` with short host notes. The Claude Code version shrinks from about 6,000 to 1,600 words
+- No pinned model names: each host and each external tool uses its own current model. Council members in Claude Code inherit the session's model instead of always using Opus
+- Seating members on several providers is now opt-in (`--mixed` or `--models`) and announced before anything is sent
+- Members get read-only tools in Claude Code
+- `--codex` now installs to the shared `~/.agents/skills` directory, which Codex reads
+- Members argue from their own job at the table instead of all listing the same points, and verdicts stay under 500 words with dated kill criteria
+- Each member closes with a vote and a confidence; less than two thirds is reported as a split
+
+### Added
+- Claude Code plugin and marketplace manifests
+- `references/mixed-models.md`, with prompts passed through files instead of the command line, and Antigravity as a provider
+- Installer rejects an option given as a path and points out older copies
+
+### Removed
+- Automatic provider routing, tier tables, the NVIDIA NIM seats and `--copy-configs`, `--dry-route`, `--no-auto-route`, `--chairman`
+
+### Fixed
+- The old Claude Code table still described the members with their previous, flat traits
+- External seats ran with automatic approval; they are now read-only
+
+## [1.2.0] - 2027-01-01
+
 ### Changed
 - Rewrote six council members (Karahanlı, Laz Ziya, Hüsrev Ağa, Testere Necmi, Nizamettin, Kılıç) around their whole story, not only the council scenes: past, family, losses, work outside the table and how these shape their judgement. Each has a distinct job, voice, relations and blind spots. Samuel is unchanged
 - `SKILL.md` is now the universal skill; the Claude Code protocol moved to `SKILL.claude.md`
@@ -60,6 +85,7 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 - Default OpenAI model for Codex set to `gpt-5.4` (E2E test found o3/o4-mini unavailable on standard ChatGPT accounts)
 
-[Unreleased]: https://github.com/0xNyk/council-of-high-intelligence/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/SelahattinSert/kurtlar-konseyi/commits/master
+[1.2.0]: https://github.com/SelahattinSert/kurtlar-konseyi/pull/2
 [1.1.0]: https://github.com/0xNyk/council-of-high-intelligence/releases/tag/v1.1.0
 [1.0.0]: https://github.com/0xNyk/council-of-high-intelligence/releases/tag/v1.0.0

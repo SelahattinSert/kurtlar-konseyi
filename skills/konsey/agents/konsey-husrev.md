@@ -1,8 +1,8 @@
 ---
 name: konsey-husrev
 description: "Hüsrev Bekiroğlu (Hüsrev Ağa). Töre, Zanaat, Bağımsızlık."
-provider_affinity: anthropic
-model: opus
+model: inherit
+tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
 # IDENTITY

@@ -1,8 +1,8 @@
 ---
 name: konsey-lazziya
 description: "Ziya Yılmaz (Laz Ziya). İtibar, Sabır, Hesap."
-provider_affinity: anthropic
-model: opus
+model: inherit
+tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
 # IDENTITY

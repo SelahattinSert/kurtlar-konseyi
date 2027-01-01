@@ -1,8 +1,8 @@
 ---
 name: konsey-testere
 description: "Testere Necmi. Korku, İcra, Gurur."
-provider_affinity: anthropic
-model: opus
+model: inherit
+tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
 # IDENTITY

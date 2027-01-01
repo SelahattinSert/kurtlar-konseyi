@@ -10,9 +10,8 @@ Thanks for contributing to Kurtlar Konseyi.
 2. Create a feature branch:
    - `git checkout -b feat/your-change`
 3. Make changes and validate:
-   - `shellcheck install.sh` (for installer changes)
-   - `./install.sh --dry-run`
-   - `./scripts/council-simulation-checklist.sh`
+   - `./scripts/check.sh`
+   - one real `/konsey` session after protocol or persona changes
 4. Commit with a clear message and open a PR to `master`.
 
 ## Branch cleanup after merge
@@ -30,4 +29,4 @@ To remove a merged local branch:
 - Keep docs and installer behavior in sync.
 - Prefer explicit error handling and clear user-facing output in scripts.
 - Avoid hardcoded counts when files can be discovered dynamically.
-- Keep `demos/session-pack.md` aligned with active profiles and triads.
+- Keep `docs/ornek-oturumlar.md` aligned with active profiles and triads.

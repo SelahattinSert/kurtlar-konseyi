@@ -1,0 +1,12 @@
+{
+  "name": "kurtlar-konseyi",
+  "description": "Kurtlar Konseyi for Claude Code",
+  "owner": { "name": "Selahattin Sert", "url": "https://github.com/SelahattinSert" },
+  "plugins": [
+    {
+      "name": "kurtlar-konseyi",
+      "source": "./",
+      "description": "Kurtlar Vadisi'nin yedi konsey üyesi kararını tartışır, sonunda sade bir hüküm çıkar."
+    }
+  ]
+}
