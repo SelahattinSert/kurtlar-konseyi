@@ -1,0 +1,12 @@
+# Who speaks through which AI tool: /konsey --full --models seats.yaml "..."
+# provider: host | codex | claude | antigravity | gemini | ollama
+# model is optional; without it the tool uses its own current default.
+seats:
+  karahanli: { provider: host }
+  lazziya: { provider: codex }
+  husrev: { provider: antigravity }
+  testere: { provider: codex }
+  nizamettin: { provider: host }
+  samuel: { provider: antigravity }
+  kilic: { provider: host }
+chairman: { provider: host }

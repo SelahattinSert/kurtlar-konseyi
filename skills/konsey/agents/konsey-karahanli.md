@@ -1,8 +1,8 @@
 ---
 name: konsey-karahanli
 description: "Baron Mehmet Karahanlı. Denge, Sabır, Mutlak Kontrol."
-provider_affinity: anthropic
-model: opus
+model: inherit
+tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
 # IDENTITY

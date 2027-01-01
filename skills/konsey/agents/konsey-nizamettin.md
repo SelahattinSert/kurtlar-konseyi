@@ -1,8 +1,8 @@
 ---
 name: konsey-nizamettin
 description: "Nizamettin Güvenç. Hukuk, Görünüş, Uzun Oyun."
-provider_affinity: anthropic
-model: opus
+model: inherit
+tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
 # IDENTITY

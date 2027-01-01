@@ -20,59 +20,52 @@ Orijinal [Council of High Intelligence](https://github.com/0xNyk/council-of-high
 
 ## Kurulum
 
+**Claude Code** (oturumun içinde):
+
+```
+/plugin install kurtlar-konseyi --marketplace SelahattinSert/kurtlar-konseyi
+```
+
+**Diğer yapay zekâ ajanları** (bilgisayarındakileri kendi bulur, Windows'ta da çalışır):
+
+```bash
+npx skills add SelahattinSert/kurtlar-konseyi
+```
+
+**Depoyu indirerek** (Linux ve macOS):
+
 ```bash
 git clone https://github.com/SelahattinSert/kurtlar-konseyi.git
 cd kurtlar-konseyi
 ./install.sh
 ```
 
-Bu kadar. Betik konseyi ortak yetenek klasörüne (`~/.agents/skills`) kurar; bilgisayarında Claude Code veya Antigravity varsa onlara da kurar. Sonra yapay zekâ aracını yeniden başlat.
+Betik konseyi ortak yetenek klasörüne (`~/.agents/skills`) kurar; bilgisayarında Claude Code veya Antigravity varsa onlara da kurar. Bu yollardan yalnız birini kullan, sonra aracını yeniden başlat.
 
-| Kullandığın araç | Komut |
+| İstediğin | Komut |
 |---|---|
 | Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf, Cline, Goose, Amp, Qwen Code ve `~/.agents/skills` okuyan diğerleri | `./install.sh --universal` |
 | Claude Code | `./install.sh --claude` |
 | Antigravity | `./install.sh --antigravity` |
-| Hepsi birden | `./install.sh --all` |
 | Kendi yetenek klasörü olan başka bir ajan | `./install.sh --target ~/.kiro/skills` |
 | Yalnız tek bir proje | `./install.sh --project ~/projem` |
 | Dosya okuyamayan bir sohbet | `./install.sh --print > konsey.txt`, sonra metni sohbete yapıştır |
 
-Depoyu indirmeden de kurulur; araç, bilgisayarındaki yapay zekâ ajanlarını kendi bulur:
-
-```bash
-npx skills add SelahattinSert/kurtlar-konseyi
-```
-
-Alt ajan başlatabilen araçlarda her üye ayrı bir ajandır. Başlatamayanlarda aynı model üyeleri sırayla konuşturur ve bunu açıkça yazar.
-
 ## Kullanım
 
-Yeni bir oturumda şu komutları yaz. Aracında komut yoksa düz yaz: "konseyi topla: ...".
+Yeni bir oturumda `/konsey` yaz. Aracında komut yoksa düz yaz: "konseyi topla: ...".
 
-### 1. Hızlı İkili Düello (Duo Mode)
-Zıt fikirli iki konsey üyesini birbiriyle tartıştırır.
+| Komut | Masada kim var | Tur |
+|---|---|---|
+| `/konsey Bu işe girelim mi?` | Konuya en uygun 3 üye | 3 |
+| `/konsey --full Ortağın hissesini alalım mı?` | 7 üyenin hepsi | 3 |
+| `/konsey --duo PostgreSQL mi, MongoDB mi?` | Zıt fikirli 2 üye | 3 |
+| `/konsey --quick Bugün yayına çıkalım mı?` | 3 üye, kısa cevaplar | 2 |
+| `/konsey --triad sermaye Yeni bir şirket alalım mı?` | Hazır üçlü: `racon`, `sermaye`, `operasyon`, `baris`, `kaos`, `gelenek`, `strateji` | 3 |
+| `/konsey --members karahanli,husrev,nizamettin ...` | Senin seçtiklerin | 3 |
+| `/konsey --full --mixed ...` | 7 üye, farklı yapay zekâ modellerinde | 3 |
 
-```bash
-/konsey --duo Veritabanı olarak PostgreSQL mi kullanmalıyız yoksa MongoDB mi?
-/konsey --duo --members lazziya,samuel Ar-Ge yatırımlarını kısalım mı?
-```
-
-### 2. Üçlü Zirve (Triad Mode)
-Belirli bir sorunu uzmanlık alanlarına göre üç üyeye tartıştırır.
-
-```bash
-/konsey --triad racon Şirketteki muhalif sesleri nasıl susturacağız?
-/konsey --triad sermaye Yeni bir start-up satın almalı mıyız?
-/konsey --triad operasyon Medyaya sızan haberi nasıl kapatırız?
-```
-
-### 3. Özel Üyelerle
-İstediğiniz üyeleri doğrudan masaya çağırın.
-
-```bash
-/konsey --members karahanli,husrev,nizamettin Şirketin politikasını tamamen değiştirmemiz gerekiyor mu?
-```
+`--mixed` sorunu bilgisayarındaki diğer yapay zekâ araçlarına da gönderir; hangi üyenin nereye gideceğini önce söyler. Daha çok örnek: [docs/ornek-oturumlar.md](docs/ornek-oturumlar.md).
 
 ## Nasıl Çalışır?
 
@@ -86,6 +79,7 @@ Tek bir yapay zekaya sorduğunuzda size "kendi doğrusunu" tek bir sesten verir.
 Kararlar asla duygusuz bir metin değildir. Testere yarım kalan işi kesip bitirmek ister, Samuel maliyeti masaya koyar, Hüsrev Ağa bir kıssayla hepsini durdurur, Karahanlı en son konuşur. Racon üslupta kalır; eline geçen hüküm sade ve uygulanabilirdir.
 
 ## Altyapı
-- `SKILL.md` her ajanda çalışan ortak sürümdür. Claude Code, Codex ve Antigravity için onların kendi alt ajan araçlarını kullanan ayrı sürümler vardır.
-- Üyelerin hayat hikâyesi, ilişkileri ve sesi `agents/` içindedir.
-- Orijinal repo mimarisi tamamen korunarak, karakterler ve tartışma mekanikleri "Türk yeraltı dünyası ve derin devlet" temasına evrilmiştir.
+- Alt ajan başlatabilen araçlarda her üye, hükmü yazan başkan da dahil, ayrı bir ajandır. Başlatamayanlarda aynı model üyeleri sırayla konuşturur ve bunu açıkça yazar.
+- Bütün araçlar aynı yönergeyi kullanır: [skills/konsey/SKILL.md](skills/konsey/SKILL.md). Üyelerin hayat hikâyesi, ilişkileri ve sesi [skills/konsey/agents](skills/konsey/agents) içindedir.
+- Belirli bir modele bağlı değildir; her araç kendi güncel modelini kullanır.
+- Üyeler yalnız okur ve tartışır, dosyalarını değiştirmez.

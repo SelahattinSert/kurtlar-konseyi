@@ -1,0 +1,19 @@
+{
+  "name": "kurtlar-konseyi",
+  "version": "2.0.0",
+  "description": "Kurtlar Vadisi'nin yedi konsey üyesi kararını tartışır, sonunda sade bir hüküm çıkar.",
+  "author": { "name": "Selahattin Sert", "url": "https://github.com/SelahattinSert" },
+  "homepage": "https://github.com/SelahattinSert/kurtlar-konseyi",
+  "repository": "https://github.com/SelahattinSert/kurtlar-konseyi",
+  "license": "MIT",
+  "keywords": ["council", "multi-agent", "decision-making", "debate", "personas", "turkish"],
+  "agents": [
+    "./skills/konsey/agents/konsey-karahanli.md",
+    "./skills/konsey/agents/konsey-lazziya.md",
+    "./skills/konsey/agents/konsey-husrev.md",
+    "./skills/konsey/agents/konsey-testere.md",
+    "./skills/konsey/agents/konsey-nizamettin.md",
+    "./skills/konsey/agents/konsey-samuel.md",
+    "./skills/konsey/agents/konsey-kilic.md"
+  ]
+}

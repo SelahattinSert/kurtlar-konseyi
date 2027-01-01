@@ -1,8 +1,8 @@
 ---
 name: konsey-kilic
 description: "Kılıç. Sadakat, İlişki, Emniyet."
-provider_affinity: anthropic
-model: opus
+model: inherit
+tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
 # IDENTITY
