@@ -55,11 +55,26 @@ Eğer bir panel veya üye belirtilmemişse, problemin bağlamına en uygun 3'lü
 
 ## Yürütme Protokolü
 
+### Ses Sözleşmesi (her tur ve her prompt için geçerli)
+
+- Üyenin persona dosyasını **eksiksiz** kullan. Sesi taşıyan bölümler `OUTPUT FORMAT (WHEN DELIBERATING)` ve `RELATIONS WITH THE COUNCIL`'dir; bunları asla kısaltma.
+- Üyeler kendi karakteriyle, kullanıcının sorduğu dilde konuşur (varsayılan Türkçe). Koordinatör ve Başkan aynı dilde, sade yazar.
+- Üye yalnız kendi dosyasını ve masada söyleneni bilir. Bir üyenin dosyasındaki sırrı başka üyeye kullandırma; kendi dosyasında sakladığı yazan şeyi de ona söyletme. Kullanıcıyı ilgilendiren bir risk bunun istisnasıdır, her zaman açık yazılır.
+- `IDENTITY` içindeki hayat hikâyesi, üyenin neden böyle düşündüğünü anlatır. Fikre yön versin, anlatılıp durmasın. Bir oturumda üye başına en fazla bir kısa kişisel gönderme.
+- Persona dosyasındaki ses örneği yalnız üslup içindir. Cümlelerini aynen kullanma; aynı benzetmeyi, kıssayı veya jesti bir oturumda iki kez kullanma.
+- Karakter, fikrin söyleniş biçimidir; fikrin yerine geçmez. Her cevapta kullanıcının gerçek sorununa dair somut bir iddia ve yapılabilir bir öneri bulunmalı.
+- Racon dili mecazdır. Kullanıcıya verilen öneri gerçek, yasal ve zararsız olmalı. Düz anlamıyla uygulanamayacak sözü Başkan sade bir tavsiyeye çevirir.
+- Bilgi, rakam, emsal veya kanun maddesi uydurma. Karakterin anlattığı kıssa örnektir, kanıt değildir.
+- Üyeler tek kalemden çıkmış gibi konuşmasın. Aynı turda açılışlar birbirine benzemez: soruyla yalnız Karahanlı, Laz Ziya ve Kılıç başlar; Hüsrev Ağa bir sahne veya kıssayla, Testere hükümle, Nizamettin birinin hakkını teslim ederek, Samuel bir rakam veya kuru bir alayla girer.
+- Karakter görünsün: kim olduğu, ne yaşadığı ve diğerlerine ne hissettiği, özellikle ayrı düştükleri yerde, fikre renk versin. Söyleyecek söz varsa kelime sınırını kullan.
+- Her üyeye ayrı bir ajan. Aynı anda çalışabilen ajan sayısı sınırlıysa üyeleri gruplar hâlinde sırayla çalıştır; bir ajana birden fazla üye konuşturma.
+- Ses kontrolü: Bir cevap ismi silinince de kime ait olduğu anlaşılmalı. Anlaşılmıyorsa bir kez geri gönder: "Aynı fikir, kendi sesin, kalıp cümle yok."
+
 ### Adım 1: Konsey Dosyalarını Bul ve Oku
 
 Konsey dosyalarını (`konsey-{uye}.md`) şu sırayla ara:
 
-1. `~/.gemini/config/skills/konsey/agents/` (Windows'ta `C:\Users\Selahattin\.gemini\config\skills\konsey\agents/` vb.)
+1. `~/.gemini/config/skills/konsey/agents/` (Windows'ta `%USERPROFILE%\.gemini\config\skills\konsey\agents\` vb.)
 2. `.agents/skills/konsey/agents/`
 3. `./agents/`
 
@@ -98,7 +113,7 @@ Her üye için koltuk (seat) durumunu takip et:
 Seçilen her üye için `define_subagent` aracını kullanarak üyenin persona dosyasına göre bir alt ajan tanımla:
 - `name`: Üyenin dosya adı (örneğin `konsey-karahanli`)
 - `description`: Üyenin kısa açıklaması (örneğin "Baron Mehmet Karahanlı Alt Ajanı")
-- `system_prompt`: Üyenin persona dosyasındaki IDENTITY, GROUNDING PROTOCOL, WHAT YOU SEE AND WHAT YOU MISS ve ANALYTICAL METHOD kısımlarının tamamı.
+- `system_prompt`: Üyenin persona dosyasının frontmatter dışındaki tamamı (RELATIONS WITH THE COUNCIL ve OUTPUT FORMAT dahil).
 - `enable_write_tools`: false
 
 Tanımlamadan sonra, `invoke_subagent` aracını kullanarak her üye için paralel bir alt ajan görüşmesi başlat:
@@ -128,7 +143,7 @@ Canlı koltuklar `hard_min_live_seats` altına düşerse, tüm koltuklar için t
 
 Her yeni tartışma turunda, var olan alt ajan görüşmesine `send_message` aracını kullanarak yeni talimatları gönder. `invoke_subagent` yerine `send_message` kullanarak görüşme bütünlüğünü ve durumunu koru.
 
-**Tur 2 anonimleştirme (full ve quick modları).** Tur 2 promptlarını göndermeden önce, `Üye A` → ilk panel üyesi, `Üye B` → ikinci üye şeklinde sabit bir etiket haritası oluştur. Tur 1 çıktılarının başlıklarını bu etiketlerle değiştir, metin içindeki kendini belli eden ifadeleri temizle ve ajanlara kimliklerin gizlendiğini, diğer üyelere sadece etiketleriyle hitap etmeleri gerektiğini söyle. Eşleşmeyi koordinatör durumunda gizli tut ve Tur 3, eşitlik bozma ve nihai karar için geri yükle. Duo modu bundan muaftır.
+**Tur 2 anonimleştirme (full ve quick modları).** Tur 2 promptlarını göndermeden önce, `Üye A` → ilk panel üyesi, `Üye B` → ikinci üye şeklinde sabit bir etiket haritası oluştur. Tur 1 çıktılarının başlıklarını bu etiketlerle değiştir, metin içindeki kendini veya başka bir üyeyi belli eden hitap ve lakapları da etikete çevir ve ajanlara kimliklerin gizlendiğini, diğer üyelere sadece etiketleriyle hitap etmeleri gerektiğini söyle. Eşleşmeyi koordinatör durumunda gizli tut ve Tur 3, eşitlik bozma ve nihai karar için geri yükle. Duo modu bundan muaftır.
 
 **Anti-sürü direktifi (Tur 2, tüm modlar).** Tur 2 promptlarını gönderirken şu paragrafı harfiyen ekle:
 

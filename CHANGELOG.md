@@ -6,6 +6,26 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- Rewrote six council members (Karahanlı, Laz Ziya, Hüsrev Ağa, Testere Necmi, Nizamettin, Kılıç) around their whole story, not only the council scenes: past, family, losses, work outside the table and how these shape their judgement. Each has a distinct job, voice, relations and blind spots. Samuel is unchanged
+- `SKILL.md` is now the universal skill; the Claude Code protocol moved to `SKILL.claude.md`
+- Every client uses the same name, `/konsey`, and installs to `skills/konsey`
+- `install.sh` without arguments installs to the shared `~/.agents/skills` directory, plus Claude Code and Antigravity when present. `--codex` and `--antigravity` now install only what they name
+- New cover image and Turkish demo session pack
+
+### Added
+- Universal skill that works with or without sub-agents, for any agent that reads Agent Skills
+- Installer targets `--universal`, `--claude`, `--all`, `--project DIR`, `--target DIR`, and `--print` for chats that cannot read files
+- `AGENTS.md` for agents opened in this repository
+- Voice contract in all skills: personas are always passed in full, samples are never copied, members do not know each other's secrets, and advice to the user stays practical and lawful
+- `configs/` with the routing defaults and seat template the skills refer to
+- Checks for leftover upstream names, persona structure and a real install for every target, plus a GitHub Actions workflow
+
+### Fixed
+- `install.sh` and the helper scripts were not executable, so the documented install command failed
+- The Claude Code skill looked for `council-*` agent files that are never installed
+- The Antigravity skill dropped the voice and relations sections when it created members
+
 ## [1.1.0] - 2026-05-21
 
 ### Added

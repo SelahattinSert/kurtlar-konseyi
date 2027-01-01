@@ -1,38 +1,54 @@
-# Kurtlar Konseyi (Council of High Intelligence Mod)
+# Kurtlar Konseyi
 
-Antigravity CLI (ve Claude/Codex) için, kararları Kurtlar Vadisi konsey üyelerinin ağzından, onların psikolojisi ve stratejik süzgeçlerinden geçirerek analiz etmenizi sağlayan çoklu-ajan tartışma sistemi.
+![Kurtlar Konseyi](assets/header.jpeg)
 
-Orijinal [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) projesinin Antigravity CLI'ye uyarlanmış ve "Kurtlar Vadisi" temasıyla modlanmış halidir.
+Kararları Kurtlar Vadisi konsey üyelerinin ağzından, onların psikolojisi ve stratejik süzgeçlerinden geçirerek analiz etmenizi sağlayan çoklu-ajan tartışma sistemi.
+
+Orijinal [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) projesinin "Kurtlar Vadisi" temasıyla modlanmış halidir. Claude Code, Codex, Antigravity, Cursor, Copilot, Gemini CLI, OpenCode ve yetenek (skill) okuyabilen diğer yapay zekâ ajanları için tasarlandı.
 
 ## Üyeler (The 7 Council Members)
 
-| Ajan | Karakter | Domain | Polarity / Çıkar Çatışması |
+| Ajan | Karakter | Masadaki işi | Nasıl konuşur |
 |-------|--------|--------|----------|
-| `konsey-karahanli` | Mehmet Karahanlı | Sistem, Denge, İtaat | Makro strateji ve kibir |
-| `konsey-lazziya` | Laz Ziya | Racon, Sadakat, İntikam | Gelenek ve sokak gücü |
-| `konsey-husrev` | Hüsrev Ağa | Töre, Toprak, İnat | Kurallar ve toprak |
-| `konsey-testere` | Testere Necmi | Şiddet, Korku, Kompleks | Kaba kuvvet ve sadizm |
-| `konsey-nizamettin` | Nizamettin Güvenç | Hukuk, Manipülasyon, Kaos | Sinsi diplomasi |
-| `konsey-samuel` | Samuel Vanunu | Sermaye, Borsa, İstihbarat | Finans ve rasyonalite |
-| `konsey-kilic` | Kılıç | Sadakat, Güvenlik, Sessizlik | Sessiz operasyon |
+| `konsey-karahanli` | Mehmet Karahanlı | Resmin bütünü ve hüküm | Alçak sesle sorar, en son konuşur, tartışmayı bitirir |
+| `konsey-lazziya` | Laz Ziya | Hak, itibar ve zamanlama | Nazik ve ağır; soruyla köşeye sıkıştırır, yürünecek vakti bekler |
+| `konsey-husrev` | Hüsrev Ağa | Hafıza ve bağımsızlık: malın sahibi kim? | Kıssa anlatır, güldürürken vurur |
+| `konsey-testere` | Testere Necmi | İcra: kim, neyi, ne zaman bitiriyor | Kısa, soğuk, marangoz gibi ölçülü |
+| `konsey-nizamettin` | Nizamettin Güvenç | Kural, kayıt ve görünüş | Pürüzsüz ve kibar; masum sorusuna dikkat |
+| `konsey-samuel` | Samuel Vanunu | Para, risk ve dış dünya | Soğuk, alaycı, rakamla konuşur |
+| `konsey-kilic` | Kılıç | Emniyet, ilişkiler ve geri dönüş yolu | Az konuşur, tutmayan ayrıntıyı sorar |
 
 ## Kurulum
 
-Sistemi Antigravity CLI, Claude veya Codex'e kurmak için:
-
 ```bash
-# Sadece Antigravity CLI için:
-./install.sh --antigravity-only
-
-# Antigravity ve Claude için beraber:
-./install.sh --antigravity
+git clone https://github.com/SelahattinSert/kurtlar-konseyi.git
+cd kurtlar-konseyi
+./install.sh
 ```
 
-Kurulum bittikten sonra Antigravity CLI'yi (veya ilgili istemciyi) yeniden başlatın.
+Bu kadar. Betik konseyi ortak yetenek klasörüne (`~/.agents/skills`) kurar; bilgisayarında Claude Code veya Antigravity varsa onlara da kurar. Sonra yapay zekâ aracını yeniden başlat.
+
+| Kullandığın araç | Komut |
+|---|---|
+| Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf, Cline, Goose, Amp, Qwen Code ve `~/.agents/skills` okuyan diğerleri | `./install.sh --universal` |
+| Claude Code | `./install.sh --claude` |
+| Antigravity | `./install.sh --antigravity` |
+| Hepsi birden | `./install.sh --all` |
+| Kendi yetenek klasörü olan başka bir ajan | `./install.sh --target ~/.kiro/skills` |
+| Yalnız tek bir proje | `./install.sh --project ~/projem` |
+| Dosya okuyamayan bir sohbet | `./install.sh --print > konsey.txt`, sonra metni sohbete yapıştır |
+
+Depoyu indirmeden de kurulur; araç, bilgisayarındaki yapay zekâ ajanlarını kendi bulur:
+
+```bash
+npx skills add SelahattinSert/kurtlar-konseyi
+```
+
+Alt ajan başlatabilen araçlarda her üye ayrı bir ajandır. Başlatamayanlarda aynı model üyeleri sırayla konuşturur ve bunu açıkça yazar.
 
 ## Kullanım
 
-Yeni bir oturum başlattıktan sonra şu komutları kullanabilirsiniz:
+Yeni bir oturumda şu komutları yaz. Aracında komut yoksa düz yaz: "konseyi topla: ...".
 
 ### 1. Hızlı İkili Düello (Duo Mode)
 Zıt fikirli iki konsey üyesini birbiriyle tartıştırır.
@@ -62,13 +78,14 @@ Belirli bir sorunu uzmanlık alanlarına göre üç üyeye tartıştırır.
 
 Tek bir yapay zekaya sorduğunuzda size "kendi doğrusunu" tek bir sesten verir. Kurtlar Konseyi ise şunları yapar:
 1. Soruyu alır.
-2. Seçilen üyeler için arka planda bağımsız alt-ajanlar (subagent) başlatır.
+2. Seçilen üyeler için, araç destekliyorsa bağımsız alt ajanlar (subagent) başlatır.
 3. Her üye (örn. Laz Ziya, Samuel) kendi kimliği, çıkarları ve jargonuna göre problemi analiz eder.
 4. Üyelerin cevapları birbirlerine çapraz olarak okutulur, birbirlerinin tezlerini çürütmeleri istenir.
 5. "Başkan", tartışmanın özetini, neyde uzlaşılamadığını ve atılması gereken ilk somut adımı (Verdict) sana sunar.
 
-Kararlar asla duygusuz bir metin değildir. "Testere" kan dökerek çözmeyi, "Samuel" borsadan manipüle etmeyi, "Karahanlı" ise iki tarafı birbirine kırdırarak yönetmeyi savunacaktır!
+Kararlar asla duygusuz bir metin değildir. Testere yarım kalan işi kesip bitirmek ister, Samuel maliyeti masaya koyar, Hüsrev Ağa bir kıssayla hepsini durdurur, Karahanlı en son konuşur. Racon üslupta kalır; eline geçen hüküm sade ve uygulanabilirdir.
 
 ## Altyapı
-- Antigravity CLI'nin `define_subagent`, `invoke_subagent` ve `send_message` alt-ajan mimarisi kullanılarak oluşturulmuştur.
+- `SKILL.md` her ajanda çalışan ortak sürümdür. Claude Code, Codex ve Antigravity için onların kendi alt ajan araçlarını kullanan ayrı sürümler vardır.
+- Üyelerin hayat hikâyesi, ilişkileri ve sesi `agents/` içindedir.
 - Orijinal repo mimarisi tamamen korunarak, karakterler ve tartışma mekanikleri "Türk yeraltı dünyası ve derin devlet" temasına evrilmiştir.
